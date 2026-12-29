@@ -245,8 +245,19 @@ h1 {
   box-shadow: inset 0 0 0 2px var(--yellow);
 }
 
+.day.completed:hover,
+.day.completed:focus-visible {
+  position: relative;
+  transform: translateY(-3px);
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
 .footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   justify-content: space-between;
   align-items: center;
   margin-top: 14px;
@@ -264,6 +275,46 @@ h1 {
   padding: 0 5px;
 }
 
+.save-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.save-status {
+  color: var(--muted);
+  font: 500 11px "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.save-status.unsaved {
+  color: #8b6717;
+  font-weight: 700;
+}
+
+.save-button {
+  border: 1px solid var(--green-dark);
+  border-radius: 4px;
+  background: var(--green);
+  color: white;
+  padding: 7px 12px;
+  font: 700 11px "DM Sans", sans-serif;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.save-button:hover {
+  background: var(--green-dark);
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .reset-button {
   border: 0;
   background: transparent;
@@ -272,6 +323,7 @@ h1 {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+  min-height: 44px;
 }
 
 @media (max-width: 760px) {
@@ -318,6 +370,26 @@ h1 {
     min-height: 32px;
     font-size: 9px;
   }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .save-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .save-status {
+    font-size: 13px;
+  }
+
+  .save-button,
+  .reset-button {
+    font-size: 13px;
+  }
 }
 
 @media print {
@@ -341,6 +413,14 @@ h1 {
   }
 
   .reset-button {
+    display: none;
+  }
+
+  .save-controls {
+    display: none;
+  }
+
+  .save-status {
     display: none;
   }
 

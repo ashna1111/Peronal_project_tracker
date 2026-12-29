@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Playfair+Display:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261229-3" />
   </head>
   <body>
     <main class="tracker">
@@ -25,6 +25,11 @@
           <strong>2027</strong>
         </div>
       </header>
+
+      <div class="save-controls">
+        <span id="saveStatus" class="save-status" role="status">Loading progress...</span>
+        <button id="saveButton" type="button" class="save-button" disabled>Save progress</button>
+      </div>
 
       <section class="progress-panel" aria-label="Savings progress">
         <div class="stat">
@@ -52,14 +57,10 @@
 
       <footer class="footer">
         <p>365 days <span>&middot;</span> one small win at a time</p>
-        <div class="footer-actions">
-          <span id="saveStatus" class="save-status" role="status">All changes saved</span>
-          <button id="saveButton" type="button" class="save-button">Save progress</button>
-          <button id="resetButton" type="button" class="reset-button">Reset progress</button>
-        </div>
+        <button id="resetButton" type="button" class="reset-button">Reset progress</button>
       </footer>
     </main>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261229-2"></script>
   </body>
 </html>
