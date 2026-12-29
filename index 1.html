@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My 2027 Money Savings Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="tracker">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">DAILY SAVINGS CHALLENGE</p>
+          <h1>My 2027 Money Savings Challenge</h1>
+          <p class="motivation">Small steps every day lead to big results.</p>
+        </div>
+        <div class="year-mark" aria-label="2027">
+          <span>YEAR</span>
+          <strong>2027</strong>
+        </div>
+      </header>
+
+      <section class="progress-panel" aria-label="Savings progress">
+        <div class="stat">
+          <span class="stat-label">Completed</span>
+          <strong><span id="completedCount">0</span> <small>/ 365 days</small></strong>
+        </div>
+        <div class="progress-area">
+          <div class="progress-heading">
+            <span>Yearly progress</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="legend" aria-label="Tracker legend">
+        <span><i class="key key-completed"></i> Saved</span>
+        <span><i class="key key-today"></i> Today</span>
+        <span><i class="key key-open"></i> Not saved yet</span>
+      </section>
+
+      <section id="daysGrid" class="days-grid" aria-label="365 day savings tracker"></section>
+
+      <footer class="footer">
+        <p>365 days <span>&middot;</span> one small win at a time</p>
+        <div class="footer-actions">
+          <span id="saveStatus" class="save-status" role="status">All changes saved</span>
+          <button id="saveButton" type="button" class="save-button">Save progress</button>
+          <button id="resetButton" type="button" class="reset-button">Reset progress</button>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
