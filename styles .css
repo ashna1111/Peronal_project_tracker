@@ -256,6 +256,8 @@ h1 {
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   justify-content: space-between;
   align-items: center;
   margin-top: 14px;
@@ -273,15 +275,19 @@ h1 {
   padding: 0 5px;
 }
 
-.footer-actions {
+.save-controls {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin-top: 16px;
 }
 
 .save-status {
   color: var(--muted);
   font: 500 11px "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .save-status.unsaved {
@@ -297,10 +303,16 @@ h1 {
   padding: 7px 12px;
   font: 700 11px "DM Sans", sans-serif;
   cursor: pointer;
+  min-height: 44px;
 }
 
 .save-button:hover {
   background: var(--green-dark);
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .reset-button {
@@ -311,6 +323,7 @@ h1 {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+  min-height: 44px;
 }
 
 @media (max-width: 760px) {
@@ -357,6 +370,26 @@ h1 {
     min-height: 32px;
     font-size: 9px;
   }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .save-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .save-status {
+    font-size: 13px;
+  }
+
+  .save-button,
+  .reset-button {
+    font-size: 13px;
+  }
 }
 
 @media print {
@@ -383,7 +416,7 @@ h1 {
     display: none;
   }
 
-  .save-button {
+  .save-controls {
     display: none;
   }
 
